@@ -1,0 +1,68 @@
+import React from 'react'
+import Header from './header'
+import Footer from './footer'
+import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import axios from 'axios'
+
+const Register = () => {
+    const[username, SetName]= useState('')
+    const[email, SetEmail]=useState('')
+    const[password, SetPassword]=useState('')
+    const [confirmPass, setConfirmPass] = useState('')
+
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+    
+    if (password != confirmPass){
+        alert('password and confirm pass dont match')
+        return
+    }
+    const UserData = {
+        username, email, password
+    }
+
+    try{
+        const response = await axios.post('http://127.0.0.1:8000/api/v1/register/', UserData)
+        console.log(UserData, response.data)
+    }catch(error){
+        console.error('registration failed', error.response.data)
+    }
+}
+  return (
+      <>
+      <Header />
+      <div className='text-light p-5'>
+            <div className='container'>
+            <div className="row justify-content-center">
+            <div className="col-md-6 bg-light-dark p-5 rounded">
+                <h3 className='text-center'>Create an account</h3>
+            <form action="" onSubmit={handleSubmit}>
+            <p>Full name:</p>
+            <input type="text" placeholder='username' value={username} onChange={(e) => SetName(e.target.value)} />
+             
+        <p>email:</p>
+             
+            <input type="email" placeholder='username' value={email} onChange={(e) => SetEmail(e.target.value)} />
+             
+        <p>Password</p>
+             
+            <input type="password" placeholder='username' value={password} onChange={(e) => SetPassword(e.target.value)} />
+             
+        <p>confirm password:</p>
+             
+        <input type="password" placeholder='username' value={confirmPass} onChange={(e) => setConfirmPass(e.target.value)} />
+        <br />
+        <p>already have a account!<Link to="/login" >login here</Link></p>
+        <button className='btn btn-info' type='submit'>Submit</button>
+        </form>
+    </div>
+        </div>
+    </div></div>
+        <Footer />
+
+    </>
+  )
+}
+
+export default Register
