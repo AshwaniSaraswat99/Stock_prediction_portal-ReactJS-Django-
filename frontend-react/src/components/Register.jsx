@@ -11,10 +11,11 @@ const Register = () => {
     const[password, SetPassword]=useState('')
     const [confirmPass, setConfirmPass] = useState('')
     const [errors, SetErrors]= useState({})
+    const [loading , SetLoading]= useState(false)
 
     const handleSubmit = async (e) => {
         e.preventDefault()
-    
+        SetLoading(true)
     if (password != confirmPass){
         SetErrors({general: 'password and confirm pass dont match'})
         return
@@ -30,6 +31,8 @@ const Register = () => {
     }catch(error){
         SetErrors(error.response.data)
         console.error('registration failed', error.response.data)
+    }finally{
+        SetLoading(false)
     }
     SetName('')
     SetEmail('')
@@ -65,7 +68,11 @@ const Register = () => {
 
         <br />
         <p>already have a account!<Link to="/login" >login here</Link></p>
-        <button className='btn btn-info' type='submit'>Submit</button>
+        {loading ?(
+            <button className='btn btn-info' type='submit' disabled>Pleasewait...</button>
+        ): (
+            <button className='btn btn-info' type='submit'>Submit</button>
+        )}
         </form>
     </div>
         </div>

@@ -7,14 +7,15 @@ class UserSerializer(serializers.ModelSerializer):
         model=User
         fields=['username','email','password']
 
-        def create(self, validated_data):
-            #create plain password
-            #create hash password
-            user=User.objects.create_user(
-                validated_data['username'],
-                validated_data['email'],
-                validated_data['password']
-            )
+    def create(self, validated_data):
+        #create plain password
+        #create hash password
+        user=User.objects.create_user(
+            validated_data['username'],
+            validated_data['email'],
+            validated_data['password']
+        )
         
-            # user=User.objects.create_user(**validated_data) #only for required fields 
-            return user
+# user=User.objects.create_user(**validated_data) #only for required fields 
+        return user
+

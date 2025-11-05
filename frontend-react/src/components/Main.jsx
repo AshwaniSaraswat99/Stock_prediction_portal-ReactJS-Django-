@@ -5,6 +5,7 @@ import Footer from './footer'
 const Main = () => {
   return (
     <>
+    
     <Header />
     <nav>
     <div className="container">
